@@ -1,0 +1,35 @@
+#!/bin/bash
+set -eu
+if [[ $# != 2 || $1 != prepare || -z $2 ]]; then
+    echo 'Usage: ./scripts/demo prepare <new-directory>' >&2
+    exit 2
+fi
+mkdir -- "$2"
+cd -- "$2"
+repo=$(pwd -P)
+# Use a clean Git environment so templates, hooks and identity are local to this fixture.
+demo_git() {
+    env -i PATH="$PATH" GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 \
+        git -c core.hooksPath=/dev/null -c user.name="CodeMentor Demo" \
+            -c user.email=demo@example.invalid "$@"
+}
+demo_git init -q --template= -b demo-v1 .
+mkdir -p packages/pricing packages/checkout
+printf '%s\n' '{"compilerOptions":{"strict":true,"target":"ES2022","module":"ESNext","moduleResolution":"Bundler","types":[]},"include":["packages/**/*.ts"]}' > tsconfig.json
+printf '%s\n' '{"name":"@demo/pricing"}' > packages/pricing/package.json
+printf '%s\n' '{"name":"@demo/checkout"}' > packages/checkout/package.json
+write_rule() {
+    printf '%s\n' 'export function deliveryFee(subtotal: number): number {' \
+        "  return subtotal >= $1 ? 0 : 5;" '}' > packages/pricing/delivery.ts
+}
+write_rule 50
+printf '%s\n' 'import { deliveryFee } from "../pricing/delivery";' '' \
+    'export function orderTotal(subtotal: number): number {' \
+    '  return subtotal + deliveryFee(subtotal);' '}' > packages/checkout/order.ts
+demo_git add -- packages tsconfig.json
+demo_git commit -qm 'Offer free delivery on orders of 50 or more'
+demo_git switch -qc demo-v2
+write_rule 75
+demo_git commit -qam 'Raise the free delivery threshold to 75'
+demo_git switch -q demo-v1
+printf '第一版仓库路径 %s\n第二版切换命令\ngit -C %q switch demo-v2\n' "$repo" "$repo"

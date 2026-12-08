@@ -1,0 +1,37 @@
+@import "@xyflow/react/dist/style.css";
+
+/* Enforce deterministic stacking: edges (1) < edge labels & halos (2) < nodes (3) */
+.react-flow__edges {
+  z-index: 1;
+}
+
+.react-flow__edgelabel-renderer {
+  z-index: 2;
+}
+
+.react-flow__nodes {
+  position: relative;
+  z-index: 3;
+}
+
+.react-flow__controls {
+  border: 1px solid var(--hairline-strong) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-control) !important;
+  background: var(--stage-surface) !important;
+}
+
+.react-flow__controls-button {
+  background: var(--stage-surface) !important;
+  border-color: var(--hairline) !important;
+  fill: var(--ink-secondary) !important;
+  color: var(--ink-secondary) !important;
+  transition: background-color 160ms var(--ease-out), fill 160ms var(--ease-out);
+}
+
+.react-flow__controls-button:hover {
+  background: var(--stage-subtle) !important;
+  fill: var(--ink-primary) !important;
+  color: var(--ink-primary) !important;
+}

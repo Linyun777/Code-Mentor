@@ -1,0 +1,37 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python / uv / pytest
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Node / pnpm / TypeScript / Vite
+node_modules/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# SQLite & local runtime data
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+.codementor/
+
+# OS & editor files
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,336 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   定稿 Dinggao · CodeMentor Dual-Stage Design System
+   Default: Cold White (#F8F9FB / #FFFFFF) · Alternate: Deep Black (#050608)
+   Single focal accent spectrum: Ice Blue -> Cobalt Blue.
+   ============================================================================ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --stage-canvas: #F8F9FB;
+  --stage-surface: #FFFFFF;
+  --stage-subtle: #F1F3F7;
+  --stage-elevated: #FFFFFF;
+
+  --ink-primary: #0B0D12;
+  --ink-secondary: #4E5666;
+  --ink-tertiary: #848D9E;
+
+  --hairline: rgba(11, 13, 18, 0.085);
+  --hairline-strong: rgba(11, 13, 18, 0.16);
+
+  --accent-ice: #7CC4FA;
+  --accent-cobalt: #1D4ED8;
+  --accent-cobalt-hover: #1E40AF;
+  --accent-tint: rgba(29, 78, 216, 0.075);
+  --accent-tint-strong: rgba(29, 78, 216, 0.13);
+  --accent-border: rgba(29, 78, 216, 0.30);
+
+  --danger: #DC2626;
+  --danger-tint: rgba(220, 38, 38, 0.065);
+  --danger-border: rgba(220, 38, 38, 0.24);
+
+  --warn: #B45309;
+  --warn-tint: rgba(180, 83, 9, 0.065);
+  --warn-border: rgba(180, 83, 9, 0.24);
+
+  --ok: #15803D;
+  --ok-tint: rgba(21, 128, 61, 0.065);
+  --ok-border: rgba(21, 128, 61, 0.24);
+
+  /* Two-layer physical shadow: neutral ambient + subtle cool transmitted shadow */
+  --shadow-float: 0 2px 10px rgba(11, 13, 18, 0.06), 0 10px 28px rgba(29, 78, 216, 0.06);
+  --shadow-node-active: 0 4px 14px rgba(11, 13, 18, 0.08), 0 10px 24px rgba(29, 78, 216, 0.12);
+  --shadow-control: 0 1px 2px rgba(11, 13, 18, 0.05), 0 4px 12px rgba(29, 78, 216, 0.04);
+
+  /* Protective halo scrim under labels crossing edges/motion */
+  --scrim-label: radial-gradient(closest-side, rgba(248, 249, 251, 0.92), rgba(248, 249, 251, 0));
+
+  --evidence-bg: rgba(29, 78, 216, 0.13);
+  --evidence-outline: rgba(29, 78, 216, 0.45);
+
+  --scrollbar-thumb: rgba(11, 13, 18, 0.16);
+  --scrollbar-thumb-hover: rgba(11, 13, 18, 0.28);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --stage-canvas: #050608;
+  --stage-surface: #0B0D12;
+  --stage-subtle: #12161F;
+  --stage-elevated: #0E1118;
+
+  --ink-primary: #F4F6FA;
+  --ink-secondary: #A1AAB9;
+  --ink-tertiary: #768096;
+
+  --hairline: rgba(244, 246, 250, 0.09);
+  --hairline-strong: rgba(244, 246, 250, 0.18);
+
+  --accent-ice: #93D5FF;
+  --accent-cobalt: #3B82F6;
+  --accent-cobalt-hover: #60A5FA;
+  --accent-tint: rgba(59, 130, 246, 0.13);
+  --accent-tint-strong: rgba(59, 130, 246, 0.20);
+  --accent-border: rgba(147, 213, 255, 0.34);
+
+  --danger: #F87171;
+  --danger-tint: rgba(248, 113, 113, 0.10);
+  --danger-border: rgba(248, 113, 113, 0.28);
+
+  --warn: #FBBF24;
+  --warn-tint: rgba(251, 191, 36, 0.09);
+  --warn-border: rgba(251, 191, 36, 0.28);
+
+  --ok: #34D399;
+  --ok-tint: rgba(52, 211, 153, 0.09);
+  --ok-border: rgba(52, 211, 153, 0.28);
+
+  --shadow-float: 0 6px 20px rgba(0, 0, 0, 0.52), 0 12px 32px rgba(59, 130, 246, 0.10);
+  --shadow-node-active: 0 8px 22px rgba(0, 0, 0, 0.60), 0 10px 28px rgba(59, 130, 246, 0.18);
+  --shadow-control: 0 2px 6px rgba(0, 0, 0, 0.38), 0 6px 14px rgba(59, 130, 246, 0.08);
+
+  --scrim-label: radial-gradient(closest-side, rgba(5, 6, 8, 0.90), rgba(5, 6, 8, 0));
+
+  --evidence-bg: rgba(147, 213, 255, 0.18);
+  --evidence-outline: rgba(147, 213, 255, 0.50);
+
+  --scrollbar-thumb: rgba(244, 246, 250, 0.15);
+  --scrollbar-thumb-hover: rgba(244, 246, 250, 0.28);
+}
+
+@theme inline {
+  --color-stage: var(--stage-canvas);
+  --color-surface: var(--stage-surface);
+  --color-subtle: var(--stage-subtle);
+  --color-elevated: var(--stage-elevated);
+
+  --color-ink: var(--ink-primary);
+  --color-muted: var(--ink-secondary);
+  --color-faint: var(--ink-tertiary);
+
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+
+  --color-accent: var(--accent-cobalt);
+  --color-accent-hover: var(--accent-cobalt-hover);
+  --color-accent-ice: var(--accent-ice);
+  --color-accent-tint: var(--accent-tint);
+  --color-accent-tint-strong: var(--accent-tint-strong);
+  --color-accent-border: var(--accent-border);
+
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
+  --color-danger-border: var(--danger-border);
+
+  --color-warn: var(--warn);
+  --color-warn-tint: var(--warn-tint);
+  --color-warn-border: var(--warn-border);
+
+  --color-ok: var(--ok);
+  --color-ok-tint: var(--ok-tint);
+  --color-ok-border: var(--ok-border);
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--stage-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+}
+
+/* Theme browser surfaces so scrollbars, selections, and focus rings belong to the palette */
+::selection {
+  background-color: var(--accent-tint-strong);
+  color: var(--ink-primary);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+/* Tabular numerals — zero horizontal jitter on live counters, line numbers & commits */
+.cm-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom refined form controls (zero native OS chrome clutter) */
+.cm-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 1.65rem !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%23848D9E' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 11px 11px;
+}
+
+.cm-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  border-radius: 3.5px;
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--stage-surface);
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out);
+}
+
+.cm-checkbox:hover:not(:disabled) {
+  border-color: var(--accent-cobalt);
+}
+
+.cm-checkbox:checked {
+  border-color: var(--accent-cobalt);
+  background: linear-gradient(135deg, var(--accent-ice) -20%, var(--accent-cobalt) 75%);
+}
+
+.cm-checkbox:checked::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8' fill='none'%3E%3Cpath d='M1.5 4.2L3.2 5.9L6.5 2.2' stroke='%23FFFFFF' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 8px 8px;
+}
+
+.cm-checkbox:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Sliding spring pill indicator inside segmented controls */
+.cm-seg-indicator {
+  transition: transform 240ms var(--ease-spring);
+}
+
+/* Optical ice-blue -> cobalt focal edge line on active cards/nodes */
+.cm-optical-top {
+  position: relative;
+}
+
+.cm-optical-top::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 14%;
+  right: 14%;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--accent-ice) 32%, var(--accent-cobalt) 72%, transparent);
+  pointer-events: none;
+}
+
+/* Tactile micro-press feedback (Apple / Emil) */
+.cm-pressable {
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+
+.cm-pressable:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.cm-pressable:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-cobalt);
+  outline-offset: 1px;
+}
+
+.cm-shadow-float {
+  box-shadow: var(--shadow-float);
+}
+
+.cm-shadow-node-active {
+  box-shadow: var(--shadow-node-active);
+}
+
+.cm-shadow-control {
+  box-shadow: var(--shadow-control);
+}
+
+/* Spring drawer / panel reveal */
+@keyframes cm-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cm-panel-enter {
+  animation: cm-panel-enter 200ms var(--ease-out);
+}
+
+/* Monaco evidence highlight decoration — calm translucent cobalt wash without per-token grid noise */
+.cm-evidence-highlight {
+  background-color: var(--evidence-bg);
+  border-radius: 2px;
+}
+
+.cm-evidence-inline {
+  background-color: var(--evidence-bg);
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-pressable,
+  .cm-panel-enter,
+  .cm-seg-indicator {
+    animation: none !important;
+    transition-duration: 90ms !important;
+  }
+  .cm-pressable:active:not(:disabled) {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
+if [ -x "$root/.venv/bin/python" ]; then
+    python="$root/.venv/bin/python"
+elif command -v python3.12 >/dev/null; then
+    python=python3.12
+elif command -v uv >/dev/null && python=$(uv python find 3.12 --no-project --offline --no-python-downloads 2>/dev/null); then
+    :
+elif command -v python3 >/dev/null; then
+    python=python3
+else
+    echo "缺少本机 Python 3.12，请先安装后重试。" >&2
+    exit 1
+fi
+exec "$python" -I "$root/scripts/start.py" "$@"

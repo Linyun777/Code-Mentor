@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "codementor"
+version = "0.1.0"
+description = "Local, Git-backed TypeScript code snapshots"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.165.0",
+    "pydantic==2.14.4",
+    "uvicorn==0.55.0",
+]
+
+[project.optional-dependencies]
+llm = ["openai==3.62.2"]
+
+[project.scripts]
+codementor = "codementor.cli:main"
+
+[dependency-groups]
+dev = ["httpx==0.29.0", "pytest==9.2.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/src/codementor"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+addopts = "--strict-markers"

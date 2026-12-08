@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "excludedDirectories": [".git", "node_modules", ".next", "dist", "build", "coverage"],
+  "privatePatterns": ["^\\.env", "\\.(?:pem|key|p12|pfx)$"],
+  "secretRules": {
+    "S001": "-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY(?: BLOCK)?-----",
+    "S002": "(?<![A-Za-z0-9_])(?:gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{82})(?![A-Za-z0-9_])",
+    "S003": "(?<![A-Za-z0-9])(?:AKIA|ASIA)[A-Z0-9]{16}(?![A-Za-z0-9])",
+    "S004": "(?<![A-Za-z0-9_-])sk-(?:(?:proj-|svcacct-)[A-Za-z0-9_-]{32,256}|[A-Za-z0-9]{48})(?![A-Za-z0-9_-])",
+    "S005": "(?<![A-Za-z0-9_-])xox[baprs]-[0-9]{8,14}-[0-9]{8,14}-[A-Za-z0-9]{20,64}(?![A-Za-z0-9_-])",
+    "S006": "(?<![A-Za-z0-9_])(?:sk|rk)_live_[A-Za-z0-9]{24,128}(?![A-Za-z0-9_])"
+  }
+}

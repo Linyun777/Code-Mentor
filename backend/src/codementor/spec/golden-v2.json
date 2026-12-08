@@ -1,0 +1,84 @@
+{
+  "Request": {
+    "schemaVersion": 2,
+    "runId": "12345678123456781234567812345678",
+    "programId": "packages/example/tsconfig.json",
+    "repoRoot": "/example/repo",
+    "commit": "1234567890123456789012345678901234567890",
+    "policyVersion": 1,
+    "featuresVersion": 1
+  },
+  "Success": {
+    "schemaVersion": 2,
+    "runId": "12345678123456781234567812345678",
+    "programId": "packages/example/tsconfig.json",
+    "commit": "1234567890123456789012345678901234567890",
+    "policyVersion": 1,
+    "ok": true,
+    "toolVersions": {
+      "analyzer": "2.0.0",
+      "typescript": "5.9.3",
+      "node": "v24.22.1"
+    },
+    "diagnostics": [],
+    "files": [],
+    "scopes": [],
+    "symbols": [],
+    "edges": [],
+    "inputs": [
+      {
+        "path": "packages/example/tsconfig.json",
+        "kind": "read",
+        "exists": true,
+        "resolvedPath": "packages/example/tsconfig.json",
+        "contentHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "members": null
+      },
+      {
+        "path": "packages/example/node_modules",
+        "kind": "directory",
+        "exists": false,
+        "resolvedPath": null,
+        "contentHash": null,
+        "members": null
+      }
+    ],
+    "coverage": {
+      "rootFileCount": 0,
+      "fileCount": 0,
+      "siteCount": 0,
+      "siteCounts": [],
+      "internalModuleResolved": 0,
+      "internalModuleTotal": 0,
+      "workspaceModuleResolved": 0,
+      "workspaceModuleTotal": 0
+    },
+    "featuresVersion": 1,
+    "symbolFeatures": []
+  },
+  "Failure": {
+    "schemaVersion": 2,
+    "runId": "12345678123456781234567812345678",
+    "programId": "packages/example/tsconfig.json",
+    "commit": "1234567890123456789012345678901234567890",
+    "policyVersion": 1,
+    "ok": false,
+    "toolVersions": {
+      "analyzer": "2.0.0",
+      "typescript": "5.9.3",
+      "node": "v24.22.1"
+    },
+    "errorCode": "INPUT_BOUNDARY",
+    "diagnostics": [
+      {
+        "code": "INPUT_BOUNDARY",
+        "severity": "fatal",
+        "programId": "packages/example/tsconfig.json",
+        "path": null,
+        "range": null,
+        "message": "Compiler configuration crossed the input boundary"
+      }
+    ],
+    "featuresVersion": 1
+  }
+}

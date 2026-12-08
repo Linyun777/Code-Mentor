@@ -1,0 +1,1153 @@
+{
+  "$defs": {
+    "Diagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^(?:TS[0-9]+|[A-Z][A-Z_0-9]{0,63})$",
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "warning",
+            "fatal"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "programId": {
+          "minLength": 1,
+          "pattern": "^[^/\\\\\\x00-\\x1f][^\\\\\\x00-\\x1f]*$",
+          "title": "Programid",
+          "type": "string"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[^/\\\\\\x00-\\x1f][^\\\\\\x00-\\x1f]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Path"
+        },
+        "range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Range"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "message": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "programId",
+        "path",
+        "range",
+        "message"
+      ],
+      "title": "Diagnostic",
+      "type": "object"
+    },
+    "Edge": {
+      "additionalProperties": false,
+      "properties": {
+        "sourceId": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sourceid",
+          "type": "string"
+        },
+        "siteRange": {
+          "$ref": "#/$defs/Range"
+        },
+        "kind": {
+          "enum": [
+            "call",
+            "construct",
+            "render",
+            "callback",
+            "import",
+            "reexport"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "static_declaration",
+            "possible_implementation",
+            "external",
+            "local_binding",
+            "unknown"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "targetId": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Targetid"
+        },
+        "candidateIds": {
+          "items": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "title": "Candidateids",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z_]{0,79}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        },
+        "programIds": {
+          "items": {
+            "minLength": 1,
+            "pattern": "^[^/\\\\\\x00-\\x1f][^\\\\\\x00-\\x1f]*$",
+            "type": "string"
+          },
+          "title": "Programids",
+          "type": "array"
+        },
+        "externalPackage": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Externalpackage"
+        },
+        "declarationLabel": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Declarationlabel"
+        },
+        "internalModule": {
+          "title": "Internalmodule",
+          "type": "boolean"
+        },
+        "workspaceModule": {
+          "title": "Workspacemodule",
+          "type": "boolean"
+        },
+        "features": {
+          "$ref": "#/$defs/SiteFeatures"
+        }
+      },
+      "required": [
+        "sourceId",
+        "siteRange",
+        "kind",
+        "resolution",
+        "targetId",
+        "candidateIds",
+        "reason",
+        "programIds",
+        "externalPackage",
+        "declarationLabel",
+        "internalModule",
+        "workspaceModule",
+        "features"
+      ],
+      "title": "Edge",
+      "type": "object"
+    },
+    "Failure": {
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 2,
+          "title": "Schemaversion",
+          "type": "integer"
+        },
+        "featuresVersion": {
+          "const": 1,
+          "title": "Featuresversion",
+          "type": "integer"
+        },
+        "runId": {
+          "pattern": "^[a-f0-9]{32}$",
+          "title": "Runid",
+          "type": "string"
+        },
+        "programId": {
+          "minLength": 1,
+          "pattern": "^[^/\\\\\\x00-\\x1f][^\\\\\\x00-\\x1f]*$",
+          "title": "Programid",
+          "type": "string"
+        },
+        "commit": {
+          "pattern": "^[a-f0-9]{40}(?:[a-f0-9]{24})?$",
+          "title": "Commit",
+          "type": "string"
+        },
+        "policyVersion": {
+          "const": 1,
+          "title": "Policyversion",
+          "type": "integer"
+        },
+        "toolVersions": {
+          "$ref": "#/$defs/ToolVersions"
+        },
+        "diagnostics": {
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "title": "Diagnostics",
+          "type": "array"
+        },
+        "ok": {
+          "const": false,
+          "title": "Ok",
+          "type": "boolean"
+        },
+        "errorCode": {
+          "enum": [
+            "PROTOCOL_ERROR",
+            "CONFIG_ERROR",
+            "INPUT_BOUNDARY",
+            "INPUT_CHANGED",
+            "ANALYZER_INTERNAL"
+          ],
+          "title": "Errorcode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "featuresVersion",
+        "runId",
+        "programId",
+        "commit",
+        "policyVersion",
+        "toolVersions",
+        "diagnostics",
+        "ok",
+        "errorCode"
+      ],
+      "title": "Failure",
+      "type": "object"
+    },
+    "File": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "minLength": 1,
+          "pattern": "^[^/\\\\\\x00-\\x1f][^\\\\\\x00-\\x1f]*$",
+          "title": "Path",
+          "type": "string"
+        },
+        "packageId": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Packageid"
+        },
+        "contentHash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Contenthash",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "ts",
+            "tsx"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "routeRole": {
+          "anyOf": [
+            {
+              "enum": [
+                "page",
+                "route_handler"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Routerole"
+        }
+      },
+      "required": [
+        "path",
+        "packageId",
+        "contentHash",
+        "kind",
+        "routeRole"
+      ],
+      "title": "File",
+      "type": "object"
+    },
+    "Input": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[^/\\\\\\x00-\\x1f][^\\\\\\x00-\\x1f]*$",
+              "type": "string"
+            },
+            {
+              "const": ".",
+              "type": "string"
+            }
+          ],
+          "title": "Path"
+        },
+        "kind": {
+          "enum": [
+            "file",
+            "directory",
+            "entries",
+            "read",
+            "tool"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "exists": {
+          "title": "Exists",
+          "type": "boolean"
+        },
+        "resolvedPath": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[^/\\\\\\x00-\\x1f][^\\\\\\x00-\\x1f]*$",
+              "type": "string"
+            },
+            {
+              "const": ".",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Resolvedpath"
+        },
+        "contentHash": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Contenthash"
+        },
+        "members": {
+          "anyOf": [
+            {
+              "items": {
+                "pattern": "^[dflx]:[^/\\x00]+$",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Members"
+        }
+      },
+      "required": [
+        "path",
+        "kind",
+        "exists",
+        "resolvedPath",
+        "contentHash",
+        "members"
+      ],
+      "title": "Input",
+      "type": "object"
+    },
+    "Package": {
+      "additionalProperties": false,
+      "properties": {
+        "packageId": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Packageid",
+          "type": "string"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[^/\\\\\\x00-\\x1f][^\\\\\\x00-\\x1f]*$",
+              "type": "string"
+            },
+            {
+              "const": ".",
+              "type": "string"
+            }
+          ],
+          "title": "Path"
+        }
+      },
+      "required": [
+        "packageId",
+        "path"
+      ],
+      "title": "Package",
+      "type": "object"
+    },
+    "PlanSuccess": {
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 2,
+          "title": "Schemaversion",
+          "type": "integer"
+        },
+        "featuresVersion": {
+          "const": 1,
+          "title": "Featuresversion",
+          "type": "integer"
+        },
+        "runId": {
+          "pattern": "^[a-f0-9]{32}$",
+          "title": "Runid",
+          "type": "string"
+        },
+        "programId": {
+          "minLength": 1,
+          "pattern": "^[^/\\\\\\x00-\\x1f][^\\\\\\x00-\\x1f]*$",
+          "title": "Programid",
+          "type": "string"
+        },
+        "commit": {
+          "pattern": "^[a-f0-9]{40}(?:[a-f0-9]{24})?$",
+          "title": "Commit",
+          "type": "string"
+        },
+        "policyVersion": {
+          "const": 1,
+          "title": "Policyversion",
+          "type": "integer"
+        },
+        "toolVersions": {
+          "$ref": "#/$defs/ToolVersions"
+        },
+        "diagnostics": {
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "title": "Diagnostics",
+          "type": "array"
+        },
+        "ok": {
+          "const": true,
+          "title": "Ok",
+          "type": "boolean"
+        },
+        "programs": {
+          "items": {
+            "minLength": 1,
+            "pattern": "^[^/\\\\\\x00-\\x1f][^\\\\\\x00-\\x1f]*$",
+            "type": "string"
+          },
+          "title": "Programs",
+          "type": "array"
+        },
+        "packages": {
+          "items": {
+            "$ref": "#/$defs/Package"
+          },
+          "title": "Packages",
+          "type": "array"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/Input"
+          },
+          "title": "Inputs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "featuresVersion",
+        "runId",
+        "programId",
+        "commit",
+        "policyVersion",
+        "toolVersions",
+        "diagnostics",
+        "ok",
+        "programs",
+        "packages",
+        "inputs"
+      ],
+      "title": "PlanSuccess",
+      "type": "object"
+    },
+    "ProgramCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "rootFileCount": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Rootfilecount",
+          "type": "integer"
+        },
+        "fileCount": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Filecount",
+          "type": "integer"
+        },
+        "siteCount": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Sitecount",
+          "type": "integer"
+        },
+        "siteCounts": {
+          "items": {
+            "$ref": "#/$defs/SiteCount"
+          },
+          "title": "Sitecounts",
+          "type": "array"
+        },
+        "internalModuleResolved": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Internalmoduleresolved",
+          "type": "integer"
+        },
+        "internalModuleTotal": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Internalmoduletotal",
+          "type": "integer"
+        },
+        "workspaceModuleResolved": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Workspacemoduleresolved",
+          "type": "integer"
+        },
+        "workspaceModuleTotal": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Workspacemoduletotal",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rootFileCount",
+        "fileCount",
+        "siteCount",
+        "siteCounts",
+        "internalModuleResolved",
+        "internalModuleTotal",
+        "workspaceModuleResolved",
+        "workspaceModuleTotal"
+      ],
+      "title": "ProgramCoverage",
+      "type": "object"
+    },
+    "Range": {
+      "additionalProperties": false,
+      "properties": {
+        "startOffset": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Startoffset",
+          "type": "integer"
+        },
+        "endOffset": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Endoffset",
+          "type": "integer"
+        },
+        "startLineNumber": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Startlinenumber",
+          "type": "integer"
+        },
+        "startColumn": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Startcolumn",
+          "type": "integer"
+        },
+        "endLineNumber": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Endlinenumber",
+          "type": "integer"
+        },
+        "endColumn": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Endcolumn",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "startOffset",
+        "endOffset",
+        "startLineNumber",
+        "startColumn",
+        "endLineNumber",
+        "endColumn"
+      ],
+      "title": "Range",
+      "type": "object"
+    },
+    "Request": {
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 2,
+          "title": "Schemaversion",
+          "type": "integer"
+        },
+        "featuresVersion": {
+          "const": 1,
+          "title": "Featuresversion",
+          "type": "integer"
+        },
+        "runId": {
+          "pattern": "^[a-f0-9]{32}$",
+          "title": "Runid",
+          "type": "string"
+        },
+        "programId": {
+          "minLength": 1,
+          "pattern": "^[^/\\\\\\x00-\\x1f][^\\\\\\x00-\\x1f]*$",
+          "title": "Programid",
+          "type": "string"
+        },
+        "commit": {
+          "pattern": "^[a-f0-9]{40}(?:[a-f0-9]{24})?$",
+          "title": "Commit",
+          "type": "string"
+        },
+        "policyVersion": {
+          "const": 1,
+          "title": "Policyversion",
+          "type": "integer"
+        },
+        "repoRoot": {
+          "pattern": "^/[^\\x00-\\x1f]*$",
+          "title": "Reporoot",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "featuresVersion",
+        "runId",
+        "programId",
+        "commit",
+        "policyVersion",
+        "repoRoot"
+      ],
+      "title": "Request",
+      "type": "object"
+    },
+    "Scope": {
+      "additionalProperties": false,
+      "properties": {
+        "scopeId": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Scopeid",
+          "type": "string"
+        },
+        "parentScopeId": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parentscopeid"
+        },
+        "file": {
+          "minLength": 1,
+          "pattern": "^[^/\\\\\\x00-\\x1f][^\\\\\\x00-\\x1f]*$",
+          "title": "File",
+          "type": "string"
+        },
+        "range": {
+          "$ref": "#/$defs/Range"
+        },
+        "ownerSymbolId": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ownersymbolid"
+        }
+      },
+      "required": [
+        "scopeId",
+        "parentScopeId",
+        "file",
+        "range",
+        "ownerSymbolId"
+      ],
+      "title": "Scope",
+      "type": "object"
+    },
+    "SiteCount": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "call",
+            "construct",
+            "render",
+            "callback",
+            "import",
+            "reexport"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "static_declaration",
+            "possible_implementation",
+            "external",
+            "local_binding",
+            "unknown"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "count": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "resolution",
+        "count"
+      ],
+      "title": "SiteCount",
+      "type": "object"
+    },
+    "SiteFeatures": {
+      "additionalProperties": false,
+      "properties": {
+        "expressionHash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Expressionhash",
+          "type": "string"
+        },
+        "syntaxRole": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Syntaxrole",
+          "type": "string"
+        },
+        "occurrences": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "title": "Occurrences",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "expressionHash",
+        "syntaxRole",
+        "occurrences"
+      ],
+      "title": "SiteFeatures",
+      "type": "object"
+    },
+    "Success": {
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 2,
+          "title": "Schemaversion",
+          "type": "integer"
+        },
+        "featuresVersion": {
+          "const": 1,
+          "title": "Featuresversion",
+          "type": "integer"
+        },
+        "runId": {
+          "pattern": "^[a-f0-9]{32}$",
+          "title": "Runid",
+          "type": "string"
+        },
+        "programId": {
+          "minLength": 1,
+          "pattern": "^[^/\\\\\\x00-\\x1f][^\\\\\\x00-\\x1f]*$",
+          "title": "Programid",
+          "type": "string"
+        },
+        "commit": {
+          "pattern": "^[a-f0-9]{40}(?:[a-f0-9]{24})?$",
+          "title": "Commit",
+          "type": "string"
+        },
+        "policyVersion": {
+          "const": 1,
+          "title": "Policyversion",
+          "type": "integer"
+        },
+        "toolVersions": {
+          "$ref": "#/$defs/ToolVersions"
+        },
+        "diagnostics": {
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "title": "Diagnostics",
+          "type": "array"
+        },
+        "ok": {
+          "const": true,
+          "title": "Ok",
+          "type": "boolean"
+        },
+        "files": {
+          "items": {
+            "$ref": "#/$defs/File"
+          },
+          "title": "Files",
+          "type": "array"
+        },
+        "scopes": {
+          "items": {
+            "$ref": "#/$defs/Scope"
+          },
+          "title": "Scopes",
+          "type": "array"
+        },
+        "symbols": {
+          "items": {
+            "$ref": "#/$defs/Symbol"
+          },
+          "title": "Symbols",
+          "type": "array"
+        },
+        "symbolFeatures": {
+          "items": {
+            "$ref": "#/$defs/SymbolFeatures"
+          },
+          "title": "Symbolfeatures",
+          "type": "array"
+        },
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/Edge"
+          },
+          "title": "Edges",
+          "type": "array"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/Input"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "coverage": {
+          "$ref": "#/$defs/ProgramCoverage"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "featuresVersion",
+        "runId",
+        "programId",
+        "commit",
+        "policyVersion",
+        "toolVersions",
+        "diagnostics",
+        "ok",
+        "files",
+        "scopes",
+        "symbols",
+        "symbolFeatures",
+        "edges",
+        "inputs",
+        "coverage"
+      ],
+      "title": "Success",
+      "type": "object"
+    },
+    "Symbol": {
+      "additionalProperties": false,
+      "properties": {
+        "symbolId": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Symbolid",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "module",
+            "function",
+            "anonymous_callback",
+            "method",
+            "class",
+            "interface",
+            "type",
+            "enum",
+            "variable",
+            "property",
+            "constructor",
+            "namespace"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "file": {
+          "minLength": 1,
+          "pattern": "^[^/\\\\\\x00-\\x1f][^\\\\\\x00-\\x1f]*$",
+          "title": "File",
+          "type": "string"
+        },
+        "declRange": {
+          "$ref": "#/$defs/Range"
+        },
+        "scopeId": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Scopeid",
+          "type": "string"
+        },
+        "routeRole": {
+          "anyOf": [
+            {
+              "enum": [
+                "page",
+                "route_handler"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Routerole"
+        }
+      },
+      "required": [
+        "symbolId",
+        "name",
+        "label",
+        "kind",
+        "file",
+        "declRange",
+        "scopeId",
+        "routeRole"
+      ],
+      "title": "Symbol",
+      "type": "object"
+    },
+    "SymbolFeatures": {
+      "additionalProperties": false,
+      "properties": {
+        "symbolId": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Symbolid",
+          "type": "string"
+        },
+        "parentId": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parentid"
+        },
+        "nameHash": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Namehash"
+        },
+        "role": {
+          "enum": [
+            "module",
+            "named",
+            "default",
+            "overload",
+            "get",
+            "set",
+            "anonymous"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "syntaxRole": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Syntaxrole",
+          "type": "string"
+        },
+        "bodyHash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Bodyhash",
+          "type": "string"
+        },
+        "structureHash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Structurehash",
+          "type": "string"
+        },
+        "contractSyntaxHash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Contractsyntaxhash",
+          "type": "string"
+        },
+        "contractHash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Contracthash",
+          "type": "string"
+        },
+        "contractSource": {
+          "enum": [
+            "syntax",
+            "checker"
+          ],
+          "title": "Contractsource",
+          "type": "string"
+        }
+      },
+      "required": [
+        "symbolId",
+        "parentId",
+        "nameHash",
+        "role",
+        "syntaxRole",
+        "bodyHash",
+        "structureHash",
+        "contractSyntaxHash",
+        "contractHash",
+        "contractSource"
+      ],
+      "title": "SymbolFeatures",
+      "type": "object"
+    },
+    "ToolVersions": {
+      "additionalProperties": false,
+      "properties": {
+        "analyzer": {
+          "const": "2.0.0",
+          "title": "Analyzer",
+          "type": "string"
+        },
+        "typescript": {
+          "const": "5.9.3",
+          "title": "Typescript",
+          "type": "string"
+        },
+        "node": {
+          "pattern": "^v24\\.[0-9]+\\.[0-9]+$",
+          "title": "Node",
+          "type": "string"
+        }
+      },
+      "required": [
+        "analyzer",
+        "typescript",
+        "node"
+      ],
+      "title": "ToolVersions",
+      "type": "object"
+    }
+  },
+  "title": "CodeMentor Analyzer JSON v2"
+}
